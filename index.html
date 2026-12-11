@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+
+<title>Uma mensagem para o Papai Noel</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+/* CAPA NATALINA */
+
+#capa {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: radial-gradient(
+        ellipse at top,
+        #286b46,
+        #0a3523 55%,
+        #031d13
+    );
+    color: #fff9e9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    overflow: auto;
+}
+
+/* MOLDURA DOURADA */
+
+#capa::before {
+    content: "";
+    position: fixed;
+    inset: 12px;
+    border: 1px solid #d8ae4b;
+    border-radius: 14px;
+    box-shadow: 0 0 15px #d8ae4b33;
+    pointer-events: none;
+}
+
+/* DOURADO METÁLICO */
+
+.dourado {
+    background: linear-gradient(
+        170deg,
+        #fff9c2 10%,
+        #fbd46c 35%,
+        #b77c18 55%,
+        #ffdf83 75%,
+        #fff6b8
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 5px #dba52c55);
+}
+
+.arvore {
+    font-size: clamp(40px, 9vh, 70px);
+    margin: 12px 0;
+    filter: drop-shadow(0 0 15px #ffdd7770);
+}
+
+.estrelas {
+    font-size: 22px;
+    letter-spacing: 10px;
+    margin: 12px 0;
+}
+
+h1 {
+    font-size: clamp(25px, 7vw, 38px);
+    line-height: 1.2;
+    font-weight: normal;
+}
+
+.frase {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-top: 16px;
+}
+
+/* BOTÃO DOURADO CINTILANTE */
+
+#assistir {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #b78220,
+        #fff0a0,
+        #e9b73c,
+        #fff1b3
+    );
+    border: 1px solid #fff2ad;
+    border-radius: 50px;
+    color: #153622;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 17px 28px;
+    margin: 28px 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    animation: pulsar 2.5s infinite ease-in-out;
+}
+
+/* LUZ PASSANDO SOBRE O BOTÃO */
+
+#assistir::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffffdd,
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: brilho 3s infinite;
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px #f5c74c66;
+    }
+
+    50% {
+        transform: scale(1.035);
+        box-shadow: 0 0 28px #ffdc68bb;
+    }
+}
+
+@keyframes brilho {
+    0% {
+        left: -60%;
+    }
+
+    65%, 100% {
+        left: 130%;
+    }
+}
+
+/* PARTÍCULAS CINTILANTES */
+
+#particulas {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particula {
+    position: absolute;
+    color: #ffdf80;
+    text-shadow: 0 0 10px #ffe8a0;
+    animation: cintilar 3s infinite alternate;
+}
+
+@keyframes cintilar {
+    0% {
+        opacity: 0.15;
+        transform: scale(0.7);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* CONTEÚDO */
+
+.conteudo {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+}
+
+footer {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.professoras {
+    font-size: 18px;
+    margin: 5px 0 20px;
+}
+
+.escola {
+    font-size: 15px;
+}
+
+.turma {
+    margin-top: 8px;
+}
+
+/* VÍDEO EM TELA CHEIA */
+
+#video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::after {
+        animation: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<video id="video" controls playsinline preload="metadata">
+    <source src="Valentina.mp4" type="video/mp4">
+</video>
+
+<div id="capa">
+
+    <div id="particulas"></div>
+
+    <div class="conteudo">
+
+        <div class="estrelas dourado">✧ ✦ ✧</div>
+
+        <div class="arvore">🎄</div>
+
+        <h1 class="dourado">
+            Uma mensagem<br>
+            para o Papai Noel
+        </h1>
+
+        <p class="frase">
+            Pequenos pedidos,<br>
+            grandes sonhos!
+        </p>
+
+        <button id="assistir" onclick="iniciarVideo()">
+            ▶ Assistir à surpresa
+        </button>
+
+        <footer>
+
+            <div class="dourado">
+                Com muito carinho,
+            </div>
+
+            <div class="professoras">
+                Tia Thays e Tia Synthia
+            </div>
+
+            <div class="escola dourado">
+                Complexo Municipal de<br>
+                Educação Infantil<br>
+                Pirenópolis
+            </div>
+
+            <div class="turma">
+                Jardim I F — 2026
+            </div>
+
+        </footer>
+
+        <div class="estrelas dourado">✧ ✦ ✧</div>
+
+    </div>
+
+</div>
+
+<script>
+
+const video = document.getElementById("video");
+const capa = document.getElementById("capa");
+const particulas = document.getElementById("particulas");
+
+// Criar brilhos dourados pelo fundo
+
+for (let i = 0; i < 45; i++) {
+
+    const estrela = document.createElement("span");
+
+    estrela.className = "particula";
+
+    estrela.textContent = i % 3 === 0 ? "✦" : "·";
+
+    estrela.style.left = Math.random() * 100 + "%";
+    estrela.style.top = Math.random() * 100 + "%";
+    estrela.style.fontSize = (5 + Math.random() * 15) + "px";
+    estrela.style.animationDelay = Math.random() * 4 + "s";
+    estrela.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    particulas.appendChild(estrela);
+}
+
+// Iniciar vídeo
+
+async function iniciarVideo() {
+
+    try {
+
+        const reproducao = video.play();
+
+        if (video.requestFullscreen) {
+            video.requestFullscreen().catch(() => {});
+        } else if (video.webkitEnterFullscreen) {
+            try {
+                video.webkitEnterFullscreen();
+            } catch (erro) {}
+        }
+
+        await reproducao;
+
+        capa.style.display = "none";
+
+    } catch (erro) {
+
+        alert("Não foi possível iniciar o vídeo. Tente novamente.");
+
+    }
+}
+
+// Voltar à capa quando o vídeo terminar
+
+video.addEventListener("ended", function() {
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+    }
+
+    capa.style.display = "flex";
+    video.currentTime = 0;
+
+});
+
+</script>
+
+</body>
+</html>
